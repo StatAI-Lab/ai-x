@@ -35,3 +35,9 @@ export function getTalkRecordings(data: TalkEntry["data"]) {
   }
   return recordings;
 }
+
+/** Consistent episode labels across the homepage and talk details. */
+export function formatEpisode(episode: number, lang: "zh" | "en") {
+  const numerals = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  return lang === "zh" ? `第${numerals[episode - 1] ?? episode}期` : `Episode ${episode}`;
+}

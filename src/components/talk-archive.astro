@@ -59,7 +59,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en-US",
               <li class="archive-row">
                 <time class="archive-date" datetime={entry.data.date.toISOString()}>
                   {dateFormatter.format(entry.data.date)}
-                  {data.status === "completed" && <span class="archive-status">{lang === "zh" ? "已结束" : "Completed"}</span>}
+                  <span class="archive-status">{data.status === "completed" ? (lang === "zh" ? "已结束" : "Completed") : (lang === "zh" ? "即将举行" : "Upcoming")}</span>
                 </time>
                 <div class="archive-speaker">
                   <p class="speaker-name">{data.speaker}</p>

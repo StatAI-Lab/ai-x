@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import TalkRecordings from "@/components/talk-recordings.astro";
 import { withBase, type Lang } from "@/i18n/utils";
-import { getTalkRecordings, localizeTalk, type TalkEntry } from "@/utils/talks";
+import { formatEpisode, getTalkRecordings, localizeTalk, type TalkEntry } from "@/utils/talks";
 
 interface Props {
   entry: TalkEntry;
@@ -16,7 +16,7 @@ const data = localizeTalk(entry, lang);
 const completed = data.status === "completed";
 const recordings = getTalkRecordings(data);
 const hasRecordings = recordings.length > 0 || data.wechatReplay;
-const episodeLabel = data.episode ? (zh ? (data.episode === 1 ? "第一期" : `第${data.episode}期`) : `Episode ${data.episode}`) : undefined;
+const episodeLabel = data.episode ? formatEpisode(data.episode, lang) : undefined;
 const prefix = zh ? "" : "/en";
 const extraContent = (await Astro.slots.render("default"))?.trim();
 const dateFormatter = new Intl.DateTimeFormat(zh ? "zh-CN" : "en-US", {
@@ -44,7 +44,7 @@ const resources = [
         <p class="detail-kicker">
           <span>AI+X Seminar</span><span aria-hidden="true">·</span>
           <span>{episodeLabel ?? (zh ? "专题学术报告" : "Research Talk")}</span>
-          {completed && <><span aria-hidden="true">·</span><span class="detail-status">{zh ? "已结束" : "Completed"}</span></>}
+          <span aria-hidden="true">·</span><span class="detail-status">{completed ? (zh ? "已结束" : "Completed") : (zh ? "即将举行" : "Upcoming")}</span>
         </p>
         <h1>{data.title}</h1>
         {zh && data.titleEn && <p class="detail-title-en" lang="en">{data.titleEn}</p>}
@@ -101,11 +101,15 @@ const resources = [
         </section>
       )}
 
-      {!completed && (data.meetingId || data.groupQr) && (
+      {!completed && (
         <section class="detail-section participation" id="participation" aria-labelledby="participation-title">
           <h2 id="participation-title">{zh ? "参与方式" : "How to join"}</h2>
           <div class:list={["participation-body", { "has-qr": Boolean(data.groupQr) }]}>
             <div>
+              {!data.meetingId && !data.groupQr && (
+                <p class="participation-note">{zh ? "请关注微信公众号「人工智能交叉研究」获取直播信息。已加入 AI+X 直播群的观众无需重复加入。" : "Follow our WeChat official account, 人工智能交叉研究, for livestream access. If you have already joined an AI+X livestream group, there is no need to join again."}</p>
+              )}
+              {!data.meetingId && !data.groupQr && <p class="participation-note"><a href={withBase(prefix + "/contact#audience")}>{zh ? "查看公众号与参与方式 →" : "WeChat and participation details →"}</a></p>}
               {data.meetingId && (
                 <dl class="meeting-details">
                   <dt>{zh ? "腾讯会议号" : "Tencent Meeting ID"}</dt>
