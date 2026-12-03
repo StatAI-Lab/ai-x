@@ -38,6 +38,8 @@ const talks = defineCollection({
     // 参会信息与 public 下的活动图片路径（可选）
     meetingId: z.string().optional(),
     speakerImage: z.string().optional(),
+    speakerImageWidth: z.number().int().positive().optional(),
+    speakerImageHeight: z.number().int().positive().optional(),
     poster: z.string().optional(),
     groupQr: z.string().optional(),
 

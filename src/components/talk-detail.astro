@@ -68,7 +68,7 @@ const resources = [
           </dl>
           {data.speakerImage && (
             <figure class="detail-portrait">
-              <img src={withBase(data.speakerImage)} alt={zh ? data.speaker + "的照片" : "Portrait of " + data.speaker} width="560" height="860" decoding="async" />
+              <img src={withBase(data.speakerImage)} alt={zh ? data.speaker + "的照片" : "Portrait of " + data.speaker} width={data.speakerImageWidth ?? 560} height={data.speakerImageHeight ?? 860} decoding="async" />
             </figure>
           )}
         </div>

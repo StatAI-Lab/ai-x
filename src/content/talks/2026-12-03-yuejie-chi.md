@@ -3,6 +3,9 @@ title: "基础模型的数学原理"
 titleEn: "Mathematical Principles of Foundation Models"
 speaker: "池越洁"
 speakerEn: "Yuejie Chi"
+speakerImage: "/talks/2026-12-03-yuejie-chi/speaker.png"
+speakerImageWidth: 1255
+speakerImageHeight: 1263
 affiliation: "耶鲁大学"
 affiliationEn: "Yale University"
 date: "2026-12-03T10:00:00+08:00"

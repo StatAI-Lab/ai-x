@@ -68,7 +68,7 @@ const abstract = data?.summary ?? data?.abstract ?? (!talk
   </div>
   {data?.speakerImage && (
     <div class="talk-portrait">
-      <img src={withBase(data.speakerImage)} alt={zh ? `${data.speaker}的照片` : `Portrait of ${data.speaker}`} width="560" height="860" loading="lazy" decoding="async" />
+      <img src={withBase(data.speakerImage)} alt={zh ? `${data.speaker}的照片` : `Portrait of ${data.speaker}`} width={data.speakerImageWidth ?? 560} height={data.speakerImageHeight ?? 860} loading="lazy" decoding="async" />
     </div>
   )}
 </article>

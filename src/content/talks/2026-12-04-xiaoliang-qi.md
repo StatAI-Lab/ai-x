@@ -3,6 +3,9 @@ title: "智能体化科研发表新范式"
 titleEn: "A New Paradigm for Agentic Scientific Publishing"
 speaker: "祁晓亮"
 speakerEn: "Xiao-Liang Qi"
+speakerImage: "/talks/2026-12-04-xiaoliang-qi/speaker.png"
+speakerImageWidth: 350
+speakerImageHeight: 350
 affiliation: "斯坦福大学"
 affiliationEn: "Stanford University"
 date: "2026-12-04T10:00:00+08:00"
